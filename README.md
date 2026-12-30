@@ -42,4 +42,4 @@ Premier déploiement : le dépôt doit être cloné sur bonsai dans `/opt/bonsai
 
 ## Statut
 
-Squelette créé depuis `templates/tpl-service`. La base `monitoring`, son rôle et les secrets de base et de déploiement sont en place. Le déploiement sur bonsai est prêt côté dépôt, et sera effectif à la prochaine release. Les requêtes vers Loki, Tempo et Prometheus restent à faire.
+Squelette créé depuis `templates/tpl-service`. La base `monitoring`, son rôle et les secrets de base et de déploiement sont en place. Déployé sur bonsai depuis la v1.1.0 (conteneur `healthy`, `/api/health` répond avec la base joignable). Les requêtes vers Loki, Tempo et Prometheus restent à faire.
