@@ -65,7 +65,8 @@ export class StructuredLogger implements LoggerService {
     const outLevel = level === 'log' ? 'info' : level;
     const text = toText(message);
     const correlationId = getCorrelationId();
-    const withStack = Boolean(stack) && this.options.environment !== 'production';
+    const withStack =
+      Boolean(stack) && this.options.environment !== 'production';
 
     const entry: Record<string, unknown> = {
       timestamp: new Date().toISOString(),
