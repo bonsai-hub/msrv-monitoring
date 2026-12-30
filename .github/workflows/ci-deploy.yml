@@ -1,0 +1,33 @@
+# Déploiement sur bonsai. Valide le compose et l'image sur chaque PR ; déploie seulement sur push sur main.
+# À ADAPTER : la liste ENV_CONTENT (une variable par ligne, \n). Les secrets sont injectés ici, jamais en clair.
+name: msrv-monitoring déploiement
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  valider:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Valider le compose et construire l'image
+        run: |
+          cp .env.template .env
+          docker compose config -q
+          docker compose build
+
+  deployer:
+    if: github.event_name == 'push'
+    needs: valider
+    uses: bonsai-hub/templates/.github/workflows/deploy.yml@main
+    with:
+      depot: msrv-monitoring
+    secrets:
+      TS_AUTHKEY: ${{ secrets.TS_AUTHKEY }}
+      DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_HOST_FINGERPRINT: ${{ secrets.DEPLOY_HOST_FINGERPRINT }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      ENV_CONTENT: "APP_NAME=msrv-monitoring\nNODE_ENV=production\nAPP_HOST=0.0.0.0\nAPP_PORT=3000\nAPP_GLOBAL_PREFIX=api\nAPP_LOG_LEVEL=log\nDB_NAME=monitoring\nDB_HOST=postgres\nDB_PORT=5432\nDB_USERNAME=monitoring\nDB_PASSWORD=${{ secrets.MONITORING_DB_PASSWORD }}\nDATABASE_URL=postgresql://monitoring:${{ secrets.MONITORING_DB_PASSWORD }}@postgres:5432/monitoring\nMONITORING_DEPLOY_TOKEN=${{ secrets.MONITORING_DEPLOY_TOKEN }}\nTELEMETRY_ENABLED=true\nOTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318\n"
