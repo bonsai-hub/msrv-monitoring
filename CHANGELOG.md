@@ -4,6 +4,12 @@ Toutes les évolutions notables de ce projet sont documentées ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet suit le [versionnement sémantique](https://semver.org/lang/fr/).
 
+## [1.2.0] - 2026-12-30
+
+### Ajouté
+
+- `GET /api/health` renvoie le nom du service : `{ "service": "msrv-monitoring", "status": "ok", "checks": { "database": "up" } }`. Le nom vient de `APP_NAME`.
+
 ## [1.1.0] - 2026-12-30
 
 Premier déploiement sur bonsai. Le service tourne dans son conteneur, sur les réseaux `donnees` et `telemetrie`.
