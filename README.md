@@ -30,4 +30,4 @@ Les logs partent sur stdout en JSON et sont envoyés en OTLP au collecteur (`OTE
 
 ## Statut
 
-Squelette créé depuis `templates/tpl-service`. Pas encore déployé : la base `monitoring`, le jeton des déploiements et les requêtes vers Loki, Tempo et Prometheus restent à faire.
+Squelette créé depuis `templates/tpl-service`. La base `monitoring`, son rôle et les secrets `MONITORING_DB_PASSWORD` et `MONITORING_DEPLOY_TOKEN` sont en place. Pas encore déployé sur bonsai : le dépôt n'a pas encore de workflow de déploiement. Les requêtes vers Loki, Tempo et Prometheus restent à faire.
