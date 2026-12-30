@@ -28,6 +28,18 @@ npm run start:dev
 
 Les logs partent sur stdout en JSON et sont envoyés en OTLP au collecteur (`OTEL_EXPORTER_OTLP_ENDPOINT`). Désactivable avec `TELEMETRY_ENABLED=false`.
 
+## Déploiement
+
+Le service tourne sur bonsai via `compose.yaml` (réseaux `donnees` et `telemetrie`). Les fichiers de déploiement sont ceux du squelette, voir `ci-deploy.yml` :
+
+- `ci.yml` vérifie le code sur chaque PR et push.
+- `ci-deploy.yml` valide le compose et l'image sur chaque PR, puis déploie sur bonsai à chaque push sur `main` (donc après le merge d'une release).
+- Le `.env` sur bonsai est écrit depuis le secret `ENV_CONTENT` de `ci-deploy.yml`. Il ne doit jamais être commité.
+
+Secrets du dépôt : `TS_AUTHKEY`, `DEPLOY_SSH_KEY`, `DEPLOY_HOST`, `DEPLOY_HOST_FINGERPRINT`, `DEPLOY_USER`, `MONITORING_DB_PASSWORD`, `MONITORING_DEPLOY_TOKEN`.
+
+Premier déploiement : le dépôt doit être cloné sur bonsai dans `/opt/bonsai/msrv-monitoring` (runbook 10), sinon le déploiement échoue.
+
 ## Statut
 
-Squelette créé depuis `templates/tpl-service`. La base `monitoring`, son rôle et les secrets `MONITORING_DB_PASSWORD` et `MONITORING_DEPLOY_TOKEN` sont en place. Pas encore déployé sur bonsai : le dépôt n'a pas encore de workflow de déploiement. Les requêtes vers Loki, Tempo et Prometheus restent à faire.
+Squelette créé depuis `templates/tpl-service`. La base `monitoring`, son rôle et les secrets de base et de déploiement sont en place. Le déploiement sur bonsai est prêt côté dépôt, et sera effectif à la prochaine release. Les requêtes vers Loki, Tempo et Prometheus restent à faire.
