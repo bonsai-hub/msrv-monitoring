@@ -6,6 +6,12 @@ export class HealthChecksDto {
 }
 
 export class HealthResponseDto {
+  @ApiProperty({
+    example: 'msrv-monitoring',
+    description: 'Nom du service (APP_NAME)',
+  })
+  service!: string;
+
   @ApiProperty({ example: 'ok', description: 'État du service' })
   status!: 'ok';
 
