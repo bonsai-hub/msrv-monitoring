@@ -1,6 +1,6 @@
 {
   "name": "msrv-monitoring",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Microservice NestJS (architecture hexagonale / DDD) de bonsai.",
   "private": true,
   "license": "UNLICENSED",
