@@ -4,6 +4,21 @@ Toutes les évolutions notables de ce projet sont documentées ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet suit le [versionnement sémantique](https://semver.org/lang/fr/).
 
+## [1.1.0] - 2026-12-30
+
+Premier déploiement sur bonsai. Le service tourne dans son conteneur, sur les réseaux `donnees` et `telemetrie`.
+
+### Ajouté
+
+- `Dockerfile` (image Node 26 alpine, build en plusieurs étapes) et `.dockerignore`.
+- `compose.yaml` : réseaux externes `donnees` et `telemetrie`, healthcheck sur `/api/health`, journaux limités.
+- `ci-deploy.yml` : validation du compose et de l'image sur chaque PR, déploiement sur bonsai à chaque push sur `main`.
+- Section « Déploiement » dans le README.
+
+### Modifié
+
+- `.env.template` : base et rôle `monitoring`, identiques à ceux créés sur PostgreSQL.
+
 ## [1.0.0] - 2026-12-30
 
 Première version. Le service est un squelette : il n'est pas encore déployé et ne répond encore à aucune requête métier.
