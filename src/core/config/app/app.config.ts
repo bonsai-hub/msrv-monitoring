@@ -17,6 +17,7 @@ const appConfig = registerAs(APP_CONFIG_KEY, () => {
       LOG_LEVEL_VALUES.indexOf(env.APP_LOG_LEVEL),
     ),
     corsOrigin: env.APP_CORS_ORIGIN,
+    prometheusUrl: env.PROMETHEUS_URL,
   };
 });
 
