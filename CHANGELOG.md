@@ -4,6 +4,11 @@ Toutes les évolutions notables de ce projet sont documentées ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet suit le [versionnement sémantique](https://semver.org/lang/fr/).
 
+## [1.2.1] - 2026-12-31
+
+### Modifié
+- Les migrations Prisma sont appliquées à chaque déploiement, avant le démarrage du conteneur.
+
 ## [1.2.0] - 2026-12-30
 
 ### Ajouté
