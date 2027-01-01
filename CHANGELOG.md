@@ -4,6 +4,13 @@ Toutes les évolutions notables de ce projet sont documentées ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet suit le [versionnement sémantique](https://semver.org/lang/fr/).
 
+## [1.3.0] - 2027-01-01
+
+### Ajouté
+- `GET /api/machine/metrics` : CPU, mémoire, disque et débit réseau de la machine, lus dans Prometheus (PromQL sur node_exporter). Une valeur absente renvoie `null`.
+- Variable `PROMETHEUS_URL` (défaut `http://prometheus:9090`).
+- Réseau `edge` dans `compose.yaml`, pour que le front de monitoring joigne l'API.
+
 ## [1.2.1] - 2026-12-31
 
 ### Modifié
