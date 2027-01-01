@@ -21,6 +21,9 @@ export const appEnvSchema = z.object({
   APP_GLOBAL_PREFIX: z.string().default('api'),
   APP_LOG_LEVEL: z.enum(LOG_LEVEL_VALUES).default('log'),
   APP_CORS_ORIGIN: z.url().default('http://localhost:4200'),
+
+  // Source des métriques de la machine (Prometheus, infra-monitoring, réseau telemetrie).
+  PROMETHEUS_URL: z.url().default('http://prometheus:9090'),
 });
 
 const databaseEnvShape = z.object({
